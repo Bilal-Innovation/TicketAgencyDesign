@@ -1,241 +1,467 @@
 # TravelLedger
 
-**Simple travel agency accounting. Built for everyday business.**
+**A simple, offline-first accounting experience for a small travel agency.**
 
-![Status](https://img.shields.io/badge/Status-Interactive%20Prototype-0f766e)
-![Platform](https://img.shields.io/badge/Target-Android-3DDC84)
-![Currency](https://img.shields.io/badge/Currency-PKR-2563eb)
-![UI](https://img.shields.io/badge/UI-HTML%20%7C%20CSS%20%7C%20JavaScript-f59e0b)
+![Version](https://img.shields.io/badge/prototype-V3-0f766e) ![Status](https://img.shields.io/badge/status-client%20review-amber) ![Platform](https://img.shields.io/badge/target-Android-3DDC84) ![Currency](https://img.shields.io/badge/currency-PKR-0f766e)
 
-TravelLedger is a mobile-first accounting and business management project designed for small travel and ticket agencies in Pakistan. It simplifies ticket invoicing, customer and supplier Khata (ledgers), payments, expenses, outstanding balances and profit tracking without requiring the owner to navigate complex accounting software.
+[Business need](#1-business-need) · [Screenshots](#2-current-design) · [Features](#3-application-guide) · [How it works](#4-a-complete-business-day) · [Architecture](#9-planned-android-architecture) · [Run the demo](#10-run-and-publish-the-prototype)
 
-> **Project status:** This repository contains the interactive web UI/UX prototype (design revision V2), intended for client review and workflow approval. It is not the production Android application or a validated accounting system. Use fictional data only.
+> **Project status:** V3 is an interactive HTML, CSS and JavaScript design prototype for client review. The production Android application has not yet been built. Use sample data only; this preview is not suitable for live accounting.
 
-## Live preview
+## 1. Business need
 
-Once GitHub Pages is enabled, open the published website from **Settings → Pages** in this repository.
+TravelLedger is designed for a small ticket agency in Pakistan that currently relies on a legacy desktop accounting system with recurring software charges. The business needs a more affordable, mobile-friendly way to record ticket sales, keep customer and supplier accounts, manage payments and expenses, and understand its actual profit.
 
-<!-- Replace this comment with the actual live demo URL after deployment. -->
+The owner should be able to perform everyday work without internet access, complicated accounting menus, or manual balance calculations. The eventual Android app must support data protection and recovery on a replacement phone, as well as future updates without losing records.
 
-## Screenshots
+### The agreed scope
 
-The interface uses a deep-green and white palette, distinct card borders, layered shadows, readable typography, clear financial indicators and responsive navigation.
+| Requirement | Decision |
+|---|---|
+| Target platform | Android, one active phone at a time |
+| Ownership | One owner; no partner profit sharing |
+| Language and currency | English; Pakistani rupees (PKR) |
+| Business operations | Multiple tickets per invoice; parties can buy and supply tickets |
+| Money management | Cash, bank accounts and mobile wallets; manually recorded |
+| Adjustments | Ticket refunds, cancellations, deposits and owner transactions |
+| Migration | Opening balances only, not full historical import |
+| Documents | Mobile-friendly PDF invoices, statements, receipts and reports; share via WhatsApp or other supported apps |
+| Internet | Not required for everyday production accounting; required for online sharing and cloud recovery |
+| Backup | Provider deliberately undecided; secure backup and recovery required for production |
+| Excluded | Airline reservation APIs, live bank connections, printers, multi-branch ERP, payroll and live multi-device synchronization |
 
-<!-- To display screenshots, create a screenshots/ folder in the repository and upload the images using the filenames below. Remove the HTML comment markers around the image lines when the files are present. -->
+### What TravelLedger does — and does not do
+
+A supplier provides a ticket to the agency. The agency sells it to a customer, who may be different from the passenger. TravelLedger records this financial transaction; it does not book a flight, issue an airline ticket, transfer money or confirm a bank payment.
+
+```mermaid
+flowchart LR
+    S[Supplier] -->|Ticket cost| A[Travel agency]
+    A -->|Selling price| C[Customer]
+    A --> I[Invoice]
+    I --> K[Customer and supplier Khata]
+    I --> P[Ticket profit]
+    P --> N[Final profit after expenses]
+```
+
+## 2. Current design
+
+V3 uses deep green accents, a light workspace, contrasting financial indicators, clear card borders, recognizable icons, and responsive layouts. Desktop users have a sidebar. Mobile users have five main tabs: **Home, Invoices, Khata, Reports and More**. The main daily actions are directly available from Home.
 
 ### Desktop dashboard
 
-<!-- ![TravelLedger desktop dashboard](screenshots/desktop-dashboard.png) -->
+![TravelLedger V3 desktop dashboard](screenshots/desktop-home.png)
 
-### Mobile dashboard
+### Mobile experience
 
-<!-- ![TravelLedger mobile dashboard](screenshots/mobile-dashboard.png) -->
+<p align="center">
+  <img src="screenshots/mobile-home.png" alt="Mobile Home screen" width="255">
+  <img src="screenshots/mobile-new-invoice.png" alt="New invoice form" width="255">
+  <img src="screenshots/mobile-invoice-details.png" alt="Private invoice and supplier payment details" width="255">
+</p>
 
-### Invoice creation and party Khata
+<p align="center">
+  <img src="screenshots/mobile-khata.png" alt="Individual Khata and account history" width="255">
+  <img src="screenshots/mobile-transactions.png" alt="Date-grouped transaction history" width="255">
+  <img src="screenshots/mobile-transaction-details.png" alt="Individual payment record" width="255">
+</p>
 
-<!-- ![Multi-ticket invoice creation](screenshots/invoice-creation.png) -->
-<!-- ![Customer and supplier Khata](screenshots/party-khata.png) -->
+### Invoices and reports on desktop
 
-## Project objectives
+| Invoice management | Financial reporting |
+|---|---|
+| [![Desktop invoices](screenshots/desktop-invoices.png)](screenshots/desktop-invoices.png) | [![Desktop reports](screenshots/desktop-reports.png)](screenshots/desktop-reports.png) |
 
-- Replace expensive or unnecessarily complex accounting workflows with a focused, easy-to-use solution.
-- Allow the owner to manage day-to-day transactions from an Android phone, without a permanent internet connection.
-- Automatically maintain customer and supplier obligations, available funds, ticket margins and operating profit.
-- Support professional invoice and statement sharing through WhatsApp.
-- Protect business data through a reliable backup and recovery mechanism while minimizing recurring costs.
-- Provide a maintainable foundation for future application updates.
+[View the mobile reports screen](screenshots/mobile-reports.png).
 
-## Features
+These screenshots were captured from the actual V3 HTML/CSS/JavaScript files using the built-in fictional records at 1440px desktop and 390px mobile widths. Some are full-page captures. Dates and amounts reflect the sample data at capture time. No original client financial records are included.
 
-The following workflows are represented in the current interactive prototype. The production implementation will use a separate, tested accounting engine and local database.
+## 3. Application guide
 
-| Module | Functionality |
-| --- | --- |
-| Dashboard | Available funds, today's sales, net profit, expenses, dues and quick actions |
-| Invoices | Multiple tickets per invoice, customer and supplier selection, passenger details, PNR, route, purchase and sale amounts, calculated margin |
-| Parties & Khata | Unified customer/supplier profiles, WhatsApp numbers, outstanding balances, transaction histories and opening balances |
-| Money in / out | Customer receipts, supplier payments, partial settlements and advances |
-| Financial accounts | Cash, bank and mobile wallet accounts, opening balances and account transfers |
-| Expenses | Categorized daily operating expenses and their impact on profit |
-| Refunds | Ticket-level cancellation and refund adjustments |
-| Owner & deposits | Owner capital, withdrawals, refundable deposits (Amanat) and opening balances |
-| Reports | Financial summaries, date filters, account statements and profit/loss information |
-| Backup & restore | Manual export/import of demonstration records; future cloud recovery settings |
-| Settings | Business name, owner, email, business WhatsApp number and application preferences |
+### 3.1 Home
 
-### Documents and communication
+The business dashboard answers four questions: how much money is recorded in the business, who owes the business money, whom the business owes, and how much the business earned during the selected period.
 
-The prototype provides document previews for invoices, party statements, payment receipts/vouchers, account statements and financial summaries. Use the browser's **Save as PDF** option when available. Customer due reminders can be prepared and copied or opened in WhatsApp using a saved phone number; the sender must review and confirm sending.
+- **Total available funds:** current recorded cash, bank and mobile wallet balances; includes any Amanat held. It is not necessarily money owned by the agency.
+- **Ticket Sales:** selling value of tickets in the selected period, adjusted for customer refunds.
+- **Final Profit:** ticket profit minus operating expenses for the selected period.
+- **To Receive / To Pay:** current outstanding party balances, independent of the selected profit period.
+- **Amanat Held:** refundable funds held for other people, not profit.
+- **Quick actions:** New invoice, Receive money, Pay money and Add expense.
+- **Recent activity / Your accounts:** review latest records, open the complete history, or inspect account balances.
+- **Data protection:** shows manual export status and the fact that a cloud provider has not been selected.
 
-In the production Android application, PDF generation and Android's document-sharing interface are planned to work without a printer. Customer-facing invoices must exclude private supplier costs and profit information.
+Home supports Today, This Week and This Month. There is no duplicate top-level New Invoice button on Home.
 
-## Example business workflow
+### 3.2 Invoices
 
-1. Create an invoice for a customer and enter one or more tickets, their suppliers, purchase prices and selling prices.
-2. Review the calculated invoice total and gross ticket profit, then save the invoice.
-3. Record customer receipts and supplier payments through the appropriate cash, bank or wallet account.
-4. Record operating expenses separately from supplier settlements.
-5. View updated Khata balances, available funds, gross profit and net profit.
-6. Preview an invoice or statement, save it as a PDF and share it with the appropriate party.
+An invoice is a bill recording what was sold and the amount charged. It is not proof that the customer paid. One invoice can contain multiple passengers and tickets.
 
-### Illustrative calculation
+**Create an invoice:**
 
-| Transaction | Amount (PKR) |
-| --- | ---: |
-| Ticket purchase cost | 90,000 |
-| Ticket selling price | 95,000 |
-| Gross ticket profit | 5,000 |
-| Customer payment received | 50,000 |
-| Supplier payment made | 60,000 |
-| Remaining customer receivable | 45,000 |
-| Remaining supplier payable | 30,000 |
-| Operating expenses | 1,200 |
-| **Net profit** | **3,800** |
+1. Open Invoices or use New invoice on Home.
+2. Select the customer (Sold to) and transaction date.
+3. For each ticket, enter passenger name, supplier (Purchased from), purchase price and selling price. Optional details include ticket number, PNR and route.
+4. If money was already paid to the supplier, enter the immediate supplier payment and the account used. If unpaid, enter zero.
+5. Use Add another ticket if the same customer is buying more tickets. Different tickets may have different suppliers.
+6. Enter any immediate customer payment and select the account receiving it.
+7. Review the calculated purchase total, selling total and Ticket Profit; save the invoice.
 
-Profit is not the same as cash flow. Receiving an existing customer payment or settling a supplier balance does not create additional profit or expense. Transfers, owner capital and refundable deposits must also be treated separately from operating income.
+The demo records the invoice and corresponding immediate payment records, updating the relevant party and funds balances. Later payments can be recorded through invoice details or Money In / Out.
 
-## Technology stack
+**View details:** The private invoice view shows the customer, amount received, amount remaining, supplier for each ticket, linked supplier payments and supplier payment status. It also provides actions for linked customer or supplier payments, customer invoice PDF and refund recording.
 
-### Current web prototype
+Invoice numbers use an `SI-` prefix (e.g. `SI-2`). They are different from party codes and airline ticket numbers. The old system used an SI invoice series; exact production migration and numbering continuity must be confirmed.
 
-| Technology | Purpose |
-| --- | --- |
-| HTML5 | Application shell and accessible structure |
-| CSS3 | Responsive layouts, component styling, borders, shadows and print styles |
-| Vanilla JavaScript | Navigation, forms, demonstration calculations, document previews and JSON backup controls |
-| Browser localStorage | Local persistence of demonstration records |
-| GitHub Pages | Static hosting for client review |
+**Important:** Only explicitly linked payments count towards invoice-specific payment totals. General Khata payments change the party balance, but are not automatically allocated to an invoice. Check both where appropriate.
 
-The prototype requires no npm packages, framework, backend server or build step. Browser storage is not equivalent to the planned production SQLite database.
+### 3.3 Khata
 
-### Approved production architecture (planned)
+Khata is the financial history between the agency and a person or business. A party can be a customer, supplier or both; the same person does not need two profiles.
 
-| Technology / decision | Purpose |
-| --- | --- |
-| Flutter | Native Android application UI |
-| Dart | Application and business logic |
-| SQLite | Offline relational database |
-| Drift | Type-safe database access, transactions and schema migrations |
-| Riverpod | State management and dependency injection |
-| Feature-based layered modular monolith | Separation of presentation, application, domain, data and infrastructure responsibilities |
-| Central double-entry accounting engine | Consistent, auditable financial postings |
-| Provider-independent backup service | Secure backup and restoration; cloud provider not yet selected |
-| Signed Android APK | Application installation and compatible future updates |
+| Action | What it does |
+|---|---|
+| Add party | Create a profile with name, code, role, contact and notes |
+| Edit party | Update profile information |
+| Search | Find a party by name, numerical code or WhatsApp number |
+| View Khata | Show outstanding amounts, net balance, Amanat and account activity |
+| Receive / Pay | Record incoming or outgoing money for the selected party |
+| Opening balance | Enter verified pre-existing party obligations without creating new ticket profit |
+| Share Khata PDF | Preview a narrow, detailed statement of recorded party activity, then download or share it |
+| WhatsApp reminder | Prepare a text reminder for the saved contact |
+
+Numerical codes reflect the client's earlier desktop workflow (ordinary party codes commonly use four digits). V3 suggests available codes starting at 1001. Existing codes can be entered when creating a party. Names may be similar; codes provide a more reliable identifier.
+
+To Receive and To Pay remain individually visible. **Net Balance** is their difference, not an automatic cancellation of debts. Amanat is tracked separately. History can be filtered by date; the V3 Khata PDF currently exports all recorded party activity rather than only the filtered history.
+
+### 3.4 Cash & Bank
+
+The owner records where the agency's money is held: physical cash, bank accounts or mobile wallets. These are manually maintained balances, not live banking balances.
+
+- **Add account:** create an account with a name, type and opening amount.
+- **Statement:** see the recorded movements for an account and export a document.
+- **Transfer:** move money between two business accounts without changing profit or total recorded business funds.
+- **Other (outside business):** when selected as the source, the demo treats the movement as owner funding; when selected as the destination, it treats the movement as personal withdrawal. A note explains the source or recipient.
+
+Do not use Other for ordinary supplier settlements, office expenses, or money lent with an expectation of repayment. These require the proper financial classification. A separate loan/receivable workflow is not included in V3.
+
+### 3.5 Money In / Out
+
+Use this page when money has actually been received or paid. Enter the party, amount, account, date, purpose, optional invoice/ticket allocation and notes.
+
+| Money received | Money paid |
+|---|---|
+| Customer payment | Supplier payment |
+| Supplier refund | Customer refund |
+| Deposit received | Deposit returned |
+
+A customer payment reduces the outstanding amount owed to the agency and increases recorded funds. A supplier payment reduces the amount owed to that supplier and reduces recorded funds. Neither recognizes the same ticket profit again.
+
+Select a record to preview its receipt. Payment records can be downloaded or shared. They confirm that the owner recorded a movement, not that TravelLedger executed or independently verified a payment.
+
+### 3.6 Expenses
+
+Use Add expense to record operating costs such as office rent, electricity, internet or transport. Select the category, date, payment account, amount and notes. An expense reduces recorded funds and Final Profit.
+
+Ticket purchase costs are already recorded by the invoice. Do not also enter supplier payments as operating expenses; this would count costs twice.
+
+### 3.7 Refunds & cancellations
+
+Select the original invoice (identified by SI number, party and date), then the passenger/ticket. Enter the customer refund amount, supplier refund amount, date and whether this is a partial refund or a full cancellation.
+
+Refund approval adjusts party balances and ticket profit. It is not itself a cash movement. Record the actual money received from the supplier or returned to the customer in Money In / Out when it happens. Keep the original invoice for reference.
+
+The actual client's cancellation rules, penalties and treatment of exceptional refund amounts still need confirmation before production.
+
+### 3.8 Owner & deposits
+
+This area separates the owner's money and other people's refundable money from the agency's earned profit.
+
+| Operation | Effect |
+|---|---|
+| Add Owner's Money | Increases funds; no new profit |
+| Personal Withdrawal | Reduces funds; not an operating expense |
+| Receive deposit (Amanat) | Increases funds and the refundable amount held; not income |
+| Return Amanat | Reduces funds and the refundable amount held; not an expense |
+| Opening balances | Introduce pre-existing obligations without recording new sales |
+
+Deposit-to-invoice allocation is a future improvement, not a complete V3 workflow. Do not assume Amanat is freely available to spend.
+
+### 3.9 Transactions
+
+Accessible from More on mobile and the desktop sidebar. The date-grouped history is inspired by familiar mobile banking apps but uses accounting-specific transaction names.
+
+Search, filter by transaction type and choose a period. Select an entry to see its details, including recorded amount, party, account, reference and notes where applicable. Incoming and outgoing cash are visually distinct from sales, refunds and internal transfers. An invoice opens its private invoice details.
+
+The individual transaction screen offers document preview and download/share options through the PDF workflow. It describes a recorded transaction, not a successful bank transfer.
+
+### 3.10 Reports
+
+Reports shows the selected period's financial performance, with a detailed breakdown of ticket sales, customer refund adjustments, ticket costs, supplier refund recoveries, Ticket Profit, operating expenses and Final Profit.
+
+The last-seven-days chart is a fixed recent overview, independent of the selected reporting period; its profit bars show magnitude, not the sign of losses. Current party balances are also shown separately from the selected period.
+
+**Export detailed PDF** produces a narrow report containing a summary and day-by-day activity: sales, costs, refunds, external money in/out, profit, expenses and transaction details. Internal transfers are excluded from external cash totals. Financial reports are private owner documents.
+
+### 3.11 Backup & restore
+
+The prototype stores its sample records in browser storage. Use Export to download an unencrypted JSON backup or Restore to replace the current demo records with a compatible backup. The displayed last-export time refers to manual export, not cloud synchronization.
+
+Automatic cloud backup, Google account authentication, portable encryption keys and automatic new-phone recovery are not implemented. A profile email is not an authenticated backup account. No provider has been approved yet.
+
+### 3.12 Settings
+
+Edit the business name, owner name, backup email, business WhatsApp and address. These details are used for documents or future backup setup. Party contact numbers are stored separately. Settings also offers Reset sample data and Export demo data. Reset removes the demo changes, so export first if they are needed.
+
+The displayed PIN/biometric and Android settings describe planned production features; they are not active security controls in this browser demo.
+
+### 3.13 More
+
+More provides a simple mobile menu for secondary tools: Cash & Bank, Money In / Out, Transactions, Expenses, Refunds, Owner & deposits, Backup & restore and Settings. It avoids overcrowding the primary navigation.
+
+## 4. A complete business day
+
+Consider a fictional agency that opens with Rs. 100,000 in cash and no outstanding obligations. It buys a ticket from Saeed for Rs. 90,000, sells it to Bilal for Rs. 95,000, receives a partial payment and pays a portion of the supplier's bill.
+
+| Step | Where to record | Cash after step | Bilal owes us | We owe Saeed | Final profit |
+|---|---|---:|---:|---:|---:|
+| Opening cash | Cash & Bank | 100,000 | 0 | 0 | 0 |
+| Create ticket invoice on credit | Invoices | 100,000 | 95,000 | 90,000 | 5,000 |
+| Receive Rs. 50,000 | Money In / Out | 150,000 | 45,000 | 90,000 | 5,000 |
+| Pay supplier Rs. 60,000 | Money In / Out | 90,000 | 45,000 | 30,000 | 5,000 |
+| Pay Rs. 1,200 office expense | Expenses | 88,800 | 45,000 | 30,000 | 3,800 |
+
+All amounts are PKR. The client can record the two immediate payments directly while creating the invoice instead of entering them later; do not record the same payment twice.
+
+At the end of the day the business has earned Rs. 3,800, despite cash decreasing by Rs. 11,200. Profit and cash are different because some money is still owed on each side.
+
+### Refund example
+
+If a previously recorded Rs. 95,000 ticket with Rs. 90,000 cost is cancelled, the supplier approves Rs. 85,000 and the customer is owed Rs. 88,000:
+
+```text
+Original Ticket Profit   = 95,000 - 90,000 = 5,000
+Refund profit adjustment = 85,000 - 88,000 = -3,000
+Remaining Ticket Profit  = 5,000 - 3,000   = 2,000
+```
+
+If both original payments had been completed, the supplier now owes Rs. 85,000 and the agency owes the customer Rs. 88,000. Otherwise, the refund first adjusts the existing party obligations. Settlement is recorded separately.
+
+## 5. Accounting terms in plain English
+
+| Term | Meaning |
+|---|---|
+| Party | A person or business that deals with the agency |
+| Customer | Buys the ticket; responsible for the bill |
+| Supplier | Provides the ticket; receives the purchase payment |
+| Passenger | Person actually traveling, possibly different from the customer |
+| Party code | Numerical identifier used to find a party |
+| Invoice | Bill for a sale, with a unique reference |
+| Receipt | Record of money received |
+| PNR | Booking reference; not the invoice number |
+| Khata | Party's financial account and transaction history |
+| Ticket Sales | Selling value of tickets; reports adjust for customer refunds |
+| Ticket Costs | Supplier purchase amounts; supplier refund recoveries reduce effective cost |
+| Ticket Profit (gross profit) | Selling value minus ticket cost, adjusted for refunds |
+| Final Profit (net profit) | Ticket Profit minus operating expenses |
+| Total Invoices | Number of invoices, not number of tickets or a rupee amount |
+| Invoice total | Amount charged on a particular invoice |
+| To Receive | Money other parties owe the agency |
+| To Pay | Money the agency owes other parties |
+| Net Balance | Difference between To Receive and To Pay |
+| Amanat Held | Refundable money held on another person's behalf |
+| Opening balance | Verified amount already present before switching systems |
+| Owner's money | Personal money added to the business, not profit |
+| Personal withdrawal | Owner taking money out, not an operating expense |
+| Transfer | Movement between recorded business accounts, not new income or expense |
+
+The older software's **Gross** invoice field should not be confused with gross profit. V3 explicitly uses purchase price and selling price so the difference is clear.
+
+## 6. Date filtering and historical records
+
+Each financial event has a business date. The application reads matching events for reports rather than creating a new database for every day or month.
+
+| Screen | V3 period behavior |
+|---|---|
+| Home | Today, This Week, This Month for period metrics; balances remain current |
+| Invoices | Filter invoice records; summary cards are all-time |
+| Individual Khata | Filter account activity; current balances remain all-time; PDF currently exports all activity |
+| Money In / Out | Filter payment records; summary cards remain all-time |
+| Expenses | Filter expense records; summary cards show today and all-time |
+| Refunds | Filter refund records |
+| Transactions | Filter the date-grouped history |
+| Reports | Filter financial performance and detailed report PDF; current balances and last-seven-days chart remain separate |
+
+The full period selector supports Today, Yesterday, This Week, This Month, This Year, All Time and Custom Range. A custom range uses start and end dates. The prototype uses the browser's local calendar date. The production system will explicitly use the Pakistan business date and preserve separate timestamps.
+
+A period report is not the same as an outstanding balance. Money owed last month remains owed today until settled or correctly adjusted.
+
+## 7. PDF documents and communication
+
+V3 generates actual PDF files with a narrow page width (approximately 320 points), rather than relying only on browser printing. Long documents can span multiple narrow pages. The preview and PDF generation use no airline or bank services.
+
+| Document | Typical audience |
+|---|---|
+| Customer invoice | Customer; supplier cost and private profit excluded |
+| Khata statement | Relevant party; review contents before sharing |
+| Payment receipt or record | Relevant customer or supplier |
+| Account statement | Owner |
+| Detailed financial report | Owner only |
+| Transaction record | Owner or appropriate party, depending on contents |
+
+Choose **Download PDF** to save a file. **Share PDF** opens the device's supported file-sharing interface when available. WhatsApp, Gmail or other apps may appear; the owner chooses the recipient and confirms sending. If the browser cannot share files, the prototype downloads the PDF so it can be attached manually. WhatsApp text reminders are separate from file sharing.
+
+The demo document generator is best suited to English/Latin-script text. Non-Latin text, exact production typography and long-document pagination require further validation. Never share a private profit report as a customer invoice.
+
+## 8. V3 prototype implementation
+
+The current repository is deliberately small and dependency-free:
+
+| File | Responsibility |
+|---|---|
+| `index.html` | Page shell, navigation, dialogs and application entry |
+| `style.css` | Responsive layouts, visual styling, mobile navigation, icons and document previews |
+| `script.js` | Sample data, browser state, business-event calculations, forms, search, date filters, PDF generation, sharing and JSON backup |
+| `README.md` | Project documentation |
+| `screenshots/` | Screenshots from the V3 prototype |
+
+The prototype computes party and account balances from recorded business events. It uses browser localStorage when available and a simple event-based model; it does not implement the approved production double-entry journal or SQLite database. Clearing browser storage or changing browser profiles can remove or separate saved demo records. Manual JSON export is the only implemented recovery mechanism.
+
+## 9. Planned Android architecture
+
+The following technology stack was approved for the actual application, not for the current web prototype.
+
+| Component | Technology / decision |
+|---|---|
+| UI framework | Flutter |
+| Programming language | Dart |
+| Local relational database | SQLite |
+| Database access and migrations | Drift |
+| State management and dependency injection | Riverpod |
+| Structure | Feature-based layered modular monolith |
+| Financial engine | Centralized double-entry accounting |
+| Backup | Replaceable provider interface; provider not selected |
+| Distribution | Signed Android APK, compatible upgrades and database migrations |
 
 ```mermaid
 flowchart TD
-    UI[Flutter UI] --> APP[Riverpod controllers and use cases]
-    APP --> DOMAIN[Domain and accounting rules]
+    UI[Flutter screens and forms] --> APP[Riverpod controllers and use cases]
+    APP --> DOMAIN[Accounting rules and validation]
     DOMAIN --> REPO[Repository interfaces]
-    REPO --> DATA[Drift data implementation]
-    DATA --> DB[(SQLite local database)]
-    APP --> DOC[PDF and Android sharing]
+    REPO --> DRIFT[Drift data access]
+    DRIFT --> DB[(SQLite local database)]
+    APP --> DOC[Offline PDF and Android sharing]
     APP --> BACKUP[Backup manager]
-    BACKUP --> DB
-    BACKUP --> PROVIDER[Replaceable backup provider]
+    DB --> BACKUP
+    BACKUP --> PROVIDER[Replaceable backup provider - pending]
 ```
 
-The production design will use exact integer monetary units (paisa), atomic database transactions, foreign keys, audited reversals and versioned database migrations. These production safeguards are not implemented by the browser prototype.
+### Proposed financial data model
 
-## Version 1 scope
+The approved design baseline includes business profile/settings, parties, ledger accounts, financial accounts, business events, invoices and invoice items, payments and settlement allocations, expense categories and expenses, refunds and refund items, transfers, owner transactions, journal entries and lines, audit logs and backup history.
 
-| Requirement | Decision |
-| --- | --- |
-| Platform | Android only |
-| Business owners | One owner; no profit sharing |
-| Active devices | One phone at a time |
-| Currency | PKR only |
-| Language | English |
-| Connectivity | Offline-first; online backup and recovery when available |
-| Payment methods | Cash, banks and mobile wallets (manual accounting, not live bank integration) |
-| Party roles | A party may be both customer and supplier |
-| Invoices | Multiple tickets per invoice |
-| Refunds and cancellations | Included |
-| Existing accounting records | Verified opening balances only |
-| Owner transactions and deposits | Included |
-| Printing | Not required; PDF sharing instead |
+An invoice can contain many ticket items; every item can reference its own supplier. Parties can be customers and suppliers. Posted financial events will generate balanced journal entries inside an atomic database transaction. Monetary values will be stored as integer paisa, not floating-point amounts. Account balances will be derived from the journal. Foreign keys, unique identifiers and versioned migrations will protect relationships and updates.
 
-Live airline booking, flight search, payroll, inventory, multi-branch ERP, multi-device synchronization and automated WhatsApp delivery are outside the initial scope.
+### Data protection and release requirements
 
-## Project structure
+- Private local storage, local PIN/biometric access and evaluation of database encryption.
+- Validated, encrypted backups with portable recovery credentials and verified account authentication; provider decision remains open.
+- Restore compatibility checks and database migrations before accepting restored records.
+- Audited financial corrections/reversals rather than deleting posted transactions.
+- Release signing key retained securely; compatible application ID, signing identity and increasing version code for APK updates.
+- Unit, database and end-to-end tests for invoices, payments, opening balances, refunds, precision, crash recovery and backup restoration.
 
-```text
-TravelLedger/
-├── index.html       # Application shell
-├── style.css        # Responsive UI and document styling
-├── script.js        # Prototype behavior and sample data
-├── README.md        # Project documentation
-└── screenshots/     # Optional preview images (add when available)
-```
+The latest unsynchronized offline records cannot be recovered from the cloud if the original phone is lost before backup. A one-active-phone policy is the planned operating model; strict enforcement while offline is not guaranteed.
 
-## Run locally
+## 10. Run and publish the prototype
 
-Download or clone the repository and open `index.html` in a modern browser. For consistent browser storage and sharing behavior, using a local HTTP server is recommended.
+### Run locally
 
-From the project directory, if Python is installed:
+Keep `index.html`, `style.css` and `script.js` in the same directory. Open `index.html` in a browser, or serve the folder locally (recommended for consistent browser storage and sharing behavior):
 
 ```bash
 python -m http.server 8000
 ```
 
-Open <http://localhost:8000> in your browser. No dependency installation or build command is required.
+Open `http://localhost:8000/`. No npm installation, build command or database server is required. Browser permissions and file-sharing availability may differ between local files and HTTPS hosting.
 
-The demo initially loads fictional transactions. Use **Settings → Reset sample data** to start again. Resetting replaces the browser's current demonstration records; export a backup first if you want to retain them.
+### Publish on GitHub Pages
 
-## Deploy to GitHub Pages
+1. Upload the three application files, this `README.md` and the entire `screenshots` directory to the repository root.
+2. Open repository Settings → Pages.
+3. Choose Deploy from a branch, select your default branch (commonly `main`) and `/ (root)`.
+4. Save and use the URL shown by GitHub Pages when deployment completes.
 
-1. Upload `index.html`, `style.css`, `script.js` and `README.md` to the repository root.
-2. Open the repository's **Settings → Pages**.
-3. Under Build and deployment, choose **Deploy from a branch**.
-4. Select the `main` branch (or the branch containing the files) and `/ (root)`, then save.
-5. Open the published URL displayed by GitHub and share it with the client.
+Repository layout:
 
-For UI changes, update the relevant file and commit the changes. If an old stylesheet is cached, refresh the published site after deployment completes.
+```text
+TravelLedger/
+├── index.html
+├── style.css
+├── script.js
+├── README.md
+└── screenshots/
+    ├── desktop-home.png
+    ├── desktop-invoices.png
+    ├── desktop-reports.png
+    ├── mobile-home.png
+    ├── mobile-new-invoice.png
+    ├── mobile-invoice-details.png
+    ├── mobile-khata.png
+    ├── mobile-transactions.png
+    ├── mobile-transaction-details.png
+    └── mobile-reports.png
+```
 
-## Backup, privacy and limitations
+Share the deployed Pages URL with the client. The actual repository URL and live demo URL were not provided, so no placeholder link is presented as a working deployment.
 
-- Demo data is stored in browser localStorage. Clearing browser data or switching browsers/devices can remove access to it.
-- Manual JSON export/import is available in the prototype. These demo exports are **not encrypted** and must not contain real customer or financial information.
-- The profile email is not authenticated in the demo and does not enable cloud backup or account recovery.
-- Production automatic backup, verified account sign-in, encryption, recovery keys, PIN/biometric locking and secure restoration are planned. Google Drive is a candidate, not a confirmed provider.
-- A new phone can recover only data that has successfully reached a usable backup. Unsaved or unbacked-up offline transactions may be lost.
-- The browser's print-to-PDF and WhatsApp behavior depends on the browser and device. The web preview does not automatically send messages or connect to airlines, banks or payment providers.
-- The prototype is for design validation, not live accounting, tax reporting or production deployment.
+## 11. Client review and acceptance
 
-Do not commit real passenger information, ticket numbers, customer contacts, financial exports, credentials or signing keys to GitHub. Keep production source and sensitive data access appropriately restricted.
+Before approving the design, the owner should try these scenarios using fictional records:
 
-## Development roadmap
+- Create a new party with its existing numerical code and find it using search.
+- Create a multi-passenger invoice with different suppliers and partial payments on both sides.
+- Check the linked payment status for a ticket and the separate supplier Khata.
+- Record later receipts and payments; ensure the profit is not counted twice.
+- Add an operating expense and compare Ticket Profit with Final Profit.
+- Transfer money between cash and a bank, then record an owner's contribution or withdrawal using Other.
+- Record a ticket refund, then the actual settlement separately.
+- Compare today, week, month and a custom report period.
+- Open an individual transaction, download a narrow PDF, and try sharing on a supported mobile device.
+- Export a sample backup, restore it, and verify that the records match.
 
-| Phase | Status |
-| --- | --- |
-| Business discovery and requirements baseline | Defined |
-| Technology stack and architecture | Approved |
+These are review scenarios, not a declaration that every production acceptance test has passed. The screenshots were generated by rendering and navigating the V3 files in Chromium with simulated browser storage. Live GitHub Pages, actual messaging delivery and production accounting have not been validated by this documentation exercise.
+
+## 12. Roadmap and open questions
+
+| Stage | Status |
+|---|---|
+| Business discovery and scope | Baseline agreed |
+| Technology and architecture selection | Approved |
 | System and database design | Proposed baseline |
-| Interactive web UI/UX prototype | Available — V2 |
-| Client feedback and design approval | Pending |
-| Flutter project and SQLite/Drift implementation | Planned |
-| Accounting workflows, reports and PDF sharing | Planned |
-| Secure backup provider selection and implementation | Pending |
-| Financial reconciliation, recovery and APK update testing | Planned |
-| Production Android release and maintenance | Planned |
+| Responsive web prototype | V3 ready for client review |
+| Final UI/UX approval | Pending client feedback |
+| Flutter implementation | Pending |
+| Accounting validation and secure backup | Pending |
+| Production testing and APK delivery | Pending |
 
-Production release requires verified accounting rules, reconciled opening balances, successful recovery tests, secure signing and migration tests. No production APK is included in this repository at the prototype stage.
+### Items to confirm before development
 
-## Maintaining this README
+- Does the client buy tickets or reserve seat allocations before finding a customer, or only purchase on demand? Advance ticket inventory would require a separate purchase/inventory workflow.
+- Does the client keep advance credit with suppliers? Confirm supplier prepayments, settlement and any commission arrangements.
+- Confirm actual refund penalties, cancellation rules, opening balances and party code continuity with the client.
+- Finalize the backup provider, authentication, encryption and recovery strategy, and Android distribution/update process.
 
-When a feature, design or technical decision changes, update the relevant sections of this document in the same commit or pull request. Keep screenshots aligned with the current UI, distinguish prototype behavior from implemented Android functionality, and mark outstanding decisions as pending until approved.
+### Remaining prototype and production improvements
 
-### Design revision history
+Complete double-entry posting and transaction correction, automatic or explicit settlement allocation rules, deposit-to-invoice allocation, full refund lifecycle validation, verified opening-balance reconciliation, secure recovery, database migration testing and production APK packaging remain to be implemented or validated. Do not treat the demo as a finished accounting system.
 
-| Revision | Changes |
-| --- | --- |
-| V1 | Initial responsive HTML/CSS/JavaScript prototype and business workflows |
-| V2 | Enhanced borders, layered shadows, contrast, input states and mobile component separation; retained existing workflows |
+## 13. Privacy and project ownership
 
-## Ownership and licensing
+Use fictional names, ticket references and amounts for public demonstrations. Never commit client records, actual passenger details, private bank information, backup files, access tokens or APK signing keys to a public repository. The demo's local data and JSON backups are not encrypted.
 
-TravelLedger is a client-oriented commercial software project. No open-source license has been specified. Confirm ownership, distribution and reuse terms with the project stakeholders before adding a license or redistributing the source.
+This is a commissioned project. No open-source license or permission for redistribution has been specified; confirm ownership, licensing and maintenance terms before publishing production source code. A public GitHub Pages demo does not itself grant a license to reuse the software.
 
 ---
 
-**TravelLedger — Simple on the outside. Reliable by design.**
+**TravelLedger — simple everyday workflows, a clear view of business money, and a reliable accounting foundation planned for Android.**
