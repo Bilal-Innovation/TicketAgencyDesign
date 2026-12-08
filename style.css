@@ -360,7 +360,7 @@ main {
   justify-content: space-between;
   align-items: flex-end;
   gap: 16px;
-  margin-bottom: 24px
+  margin-bottom: 6px
 }
 
 .eyebrow {
@@ -403,7 +403,7 @@ h3 {
 }
 
 .page-head p {
-  margin-top: 7px;
+  margin-top: 3px;
   font-size: 13px
 }
 
@@ -1615,7 +1615,7 @@ dialog::backdrop {
     align-items: flex-start;
     flex-direction: column;
     gap: 13px;
-    margin-bottom: 17px
+    margin-bottom: 10px
   }
 
   .page-head>.button-row,
@@ -2019,8 +2019,8 @@ dialog::backdrop {
   }
 
   .page-head {
-    padding-bottom: 18px;
-    border-bottom: 1px solid #b6c9c3;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #909996;
   }
 
   .page-head p {
@@ -2381,12 +2381,13 @@ dialog::backdrop {
 
 @media screen and (max-width:600px) {
   main {
+    padding-top: 4px;
     padding-left: 15px;
     padding-right: 15px;
   }
 
   .page-head {
-    padding-bottom: 14px;
+    padding-bottom: 8px;
   }
 
   .hero {
