@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,59 +9,28 @@
   <link rel="stylesheet" href="style.css?v=3">
   <script src="script.js?v=3" defer></script>
 </head>
-
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="shell">
     <aside class="sidebar" id="sidebar">
-      <div class="brand">
-        <div class="brand-mark" data-icon="brand"></div>
-        <div><strong>Travel<span>Ledger</span></strong><small>AGENCY ACCOUNTING</small></div>
-      </div>
-      <div class="workspace">
-        <div class="workspace-icon" data-icon="building"></div>
-        <div><strong id="workspace-name">Your Travel Agency</strong><small>Owner workspace</small></div>
-      </div>
+      <div class="brand"><div class="brand-mark" data-icon="brand"></div><div><strong>Travel<span>Ledger</span></strong><small>AGENCY ACCOUNTING</small></div></div>
+      <div class="workspace"><div class="workspace-icon" data-icon="building"></div><div><strong id="workspace-name">Your Travel Agency</strong><small>Owner workspace</small></div></div>
       <div class="nav-caption">WORKSPACE</div>
       <nav id="desktop-nav" aria-label="Main navigation"></nav>
       <div class="nav-caption secondary-caption">MANAGEMENT</div>
       <nav id="secondary-nav" aria-label="Management"></nav>
-      <div class="sidebar-footer">
-        <div class="demo-pill"><span class="status-dot"></span> Interactive preview</div><small>Sample data · Stored in
-          this browser</small>
-      </div>
+      <div class="sidebar-footer"><div class="demo-pill"><span class="status-dot"></span> Interactive preview</div><small>Sample data · Stored in this browser</small></div>
     </aside>
     <div class="main-shell">
-      <header class="topbar">
-        <div class="topbar-left"><button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open navigation"
-            data-icon="menu"></button>
-          <div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong
-              id="breadcrumb">Overview</strong></div>
-          <div class="mobile-brand"><span data-icon="brand"></span> TravelLedger</div>
-        </div>
-        <div class="topbar-right"><span class="local-status"><span class="status-dot"></span> Local demo</span><button
-            class="icon-btn" data-action="settings" aria-label="Settings" data-icon="settings"></button>
-          <div class="avatar" title="Business owner">AD</div>
-        </div>
-      </header>
+      <header class="topbar"><div class="topbar-left"><button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open navigation" data-icon="menu"></button><div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong id="breadcrumb">Overview</strong></div><div class="mobile-brand"><span data-icon="brand"></span> TravelLedger</div></div><div class="topbar-right"><span class="local-status"><span class="status-dot"></span> Local demo</span><button class="icon-btn" data-action="settings" aria-label="Settings" data-icon="settings"></button><div class="avatar" title="Business owner">AD</div></div></header>
       <main id="main" tabindex="-1"></main>
     </div>
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation"></nav>
     <div class="scrim" id="scrim" hidden></div>
   </div>
-  <dialog id="dialog" aria-labelledby="dialog-title">
-    <div class="dialog-head">
-      <div>
-        <div class="eyebrow">TRAVELLEDGER</div>
-        <h2 id="dialog-title"></h2>
-        <p id="dialog-subtitle"></p>
-      </div><button class="icon-btn" data-action="close" aria-label="Close dialog" data-icon="x"></button>
-    </div>
-    <div id="dialog-content"></div>
-  </dialog>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><div><div class="eyebrow">TRAVELLEDGER</div><h2 id="dialog-title"></h2><p id="dialog-subtitle"></p></div><button class="icon-btn" data-action="close" aria-label="Close dialog" data-icon="x"></button></div><div id="dialog-content"></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <div id="print-area" aria-hidden="true"></div>
   <input type="file" id="import-file" accept=".json,application/json" hidden>
 </body>
-
 </html>

@@ -350,7 +350,7 @@ svg {
 }
 
 main {
-  padding: 30px 32px 48px;
+  padding: 10px 32px 48px;
   max-width: 1510px;
   margin: 0 auto
 }
@@ -360,7 +360,7 @@ main {
   justify-content: space-between;
   align-items: flex-end;
   gap: 16px;
-  margin-bottom: 6px
+  margin-bottom: 5px
 }
 
 .eyebrow {
@@ -369,7 +369,8 @@ main {
   color: var(--green);
   font-weight: 800;
   text-transform: uppercase;
-  margin-bottom: 6px
+  margin-bottom: 0px;
+  margin-top: 2px;
 }
 
 h1,
@@ -1454,7 +1455,7 @@ dialog::backdrop {
   }
 
   main {
-    padding: 25px 23px 40px
+    padding: 10px 23px 40px
   }
 
   .topbar {
@@ -1565,7 +1566,7 @@ dialog::backdrop {
 
 @media(max-width:600px) {
   main {
-    padding: 20px 15px 92px
+    padding: 0px 15px 92px
   }
 
   .topbar {
@@ -1615,7 +1616,7 @@ dialog::backdrop {
     align-items: flex-start;
     flex-direction: column;
     gap: 13px;
-    margin-bottom: 10px
+    margin-bottom: 7px
   }
 
   .page-head>.button-row,
@@ -2019,8 +2020,8 @@ dialog::backdrop {
   }
 
   .page-head {
-    padding-bottom: 8px;
-    border-bottom: 1px solid #909996;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #b6c9c3;
   }
 
   .page-head p {
@@ -2381,13 +2382,12 @@ dialog::backdrop {
 
 @media screen and (max-width:600px) {
   main {
-    padding-top: 4px;
     padding-left: 15px;
     padding-right: 15px;
   }
 
   .page-head {
-    padding-bottom: 8px;
+    padding-bottom: 14px;
   }
 
   .hero {
@@ -2547,8 +2547,8 @@ dialog::backdrop {
 
 /* V3 — clearer navigation, date-grouped activity and receipt-style documents. */
 .period-toolbar {
-  margin: 0 0 16px;
-  padding: 12px 14px;
+  margin: 0 0 8px;
+  padding: 8px 14px;
   border: 1px solid #bacdc4;
   border-radius: 14px;
   background: #fff;
@@ -2909,4 +2909,47 @@ dialog::backdrop {
   .topbar-left {
     gap: 12px
   }
+}
+
+/* Walk-in checkout: clear separation without a registration form. */
+.walkin-box {
+  border: 1px solid #9ebfb5;
+  border-radius: 14px;
+  padding: 14px;
+  background: #eef7f3;
+  color: #173b33;
+}
+
+.walkin-box[hidden],
+#existing-customer[hidden] {
+  display: none !important;
+}
+
+.walkin-title {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.walkin-title svg {
+  width: 21px;
+  height: 21px;
+  color: #0b6956;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.walkin-box p {
+  font-size: .87rem;
+  margin: 0 0 13px;
+  line-height: 1.5;
+}
+
+.walkin-box>small {
+  display: block;
+  margin-top: 10px;
+  color: #34594e;
+  line-height: 1.5;
 }
