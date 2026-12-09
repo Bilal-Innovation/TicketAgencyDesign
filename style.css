@@ -2547,7 +2547,7 @@ dialog::backdrop {
 /* V3 — clearer navigation, date-grouped activity and receipt-style documents. */
 .period-toolbar {
   margin: 0 0 16px;
-  padding: 12px 14px;
+  padding: 4px 14px;
   border: 1px solid #bacdc4;
   border-radius: 14px;
   background: #fff;
